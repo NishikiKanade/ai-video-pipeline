@@ -1,0 +1,20 @@
+# 敏感 / 运行时数据
+.env
+*.key
+state/
+视频产物/
+*.job
+*.db
+*.mp4
+*.log
+# Python
+__pycache__/
+*.pyc
+_deps/
+venv/
+# Java
+out_classes/
+*.class
+# IDE
+.idea/
+.vscode/
