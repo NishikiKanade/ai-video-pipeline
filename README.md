@@ -49,6 +49,10 @@ flowchart LR
 python cloudflow/local_pipeline.py "一个夏日祭的二次元治愈故事" --scenes 1
 ```
 
+> 说明：`langgraph_flow.py` 依赖的 `langgraph` 需自行安装（`pip install langgraph`）；
+> 原项目中的 `_deps/` 第三方目录出于体积考虑未上传。核心的 harness / context /
+> multi_agent / 适配器等模块不依赖它，可直接阅读。
+
 ## 诚实边界
 
 - 画面是程序化简笔风格，非专业动画
