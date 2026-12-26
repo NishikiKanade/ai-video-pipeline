@@ -7,6 +7,17 @@
 
 设计：框架先行，素材库可扩展；等有积分后可用云端音效/音乐模型替换本地合成。
 """
+
+import sys as _sys
+from pathlib import Path as _Path
+_ROOT = _Path(__file__).resolve()
+for _p in (_ROOT, *_ROOT.parents):
+    if (_p / "paths.py").exists():
+        if str(_p) not in _sys.path:
+            _sys.path.insert(0, str(_p))
+        break
+import paths as _paths
+
 import math
 import subprocess
 import wave
@@ -24,8 +35,8 @@ PREVIEW = ROOT / "previews"
 for d in (OUT, AUDIO, ASSETS, PREVIEW):
     d.mkdir(parents=True, exist_ok=True)
 
-FFMPEG = r"D:\ffmpeg-9.0.2-essentials_build\bin\ffmpeg.exe"
-FFPROBE = r"D:\ffmpeg-9.0.2-essentials_build\bin\ffprobe.exe"
+FFMPEG = _paths.FFMPEG
+FFPROBE = _paths.FFPROBE
 
 # ---- 混音规范（来自上下文工程的 AUDIO_RULES）----
 MIX_LEVELS = {"dialogue": 0.0, "ambient": -18.0, "music": -20.0, "sfx": -12.0}

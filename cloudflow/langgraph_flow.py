@@ -1,3 +1,14 @@
+
+import sys as _sys
+from pathlib import Path as _Path
+_ROOT = _Path(__file__).resolve()
+for _p in (_ROOT, *_ROOT.parents):
+    if (_p / "paths.py").exists():
+        if str(_p) not in _sys.path:
+            _sys.path.insert(0, str(_p))
+        break
+import paths as _paths
+
 r"""LangGraph 实战：把视频流水线改造成有状态的图（StateGraph）。
 
 真正的 LangGraph 用法：
@@ -21,7 +32,7 @@ from typing import Annotated, TypedDict
 from operator import add
 
 # langgraph 在 videodemo/_deps
-sys.path.insert(0, r".\videodemo\_deps")
+sys.path.insert(0, str(_paths.EDGE_DEPS))
 from langgraph.graph import StateGraph, END
 from langgraph.checkpoint.memory import MemorySaver
 

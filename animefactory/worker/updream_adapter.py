@@ -11,7 +11,7 @@
 
 环境变量：
   UPDREAM_ENABLED=1       总开关
-  UPDREAM_PROJECT         项目 ID（已建好：384898722426425344）
+  UPDREAM_PROJECT         项目 ID（已建好：<UPDREAM_PROJECT_ID>）
   UPDREAM_TEXT_MODEL      默认 deepseek-v4.1-flash
   UPDREAM_IMAGE_MODEL     默认 seedream-5.5
   UPDREAM_VIDEO_MODEL     默认 sed2-5
@@ -19,6 +19,17 @@
   UPDREAM_MUSIC_MODEL     默认 music-2.6-free
   UPDREAM_API_KEY         走 Machine 级系统环境变量
 """
+
+import sys as _sys
+from pathlib import Path as _Path
+_ROOT = _Path(__file__).resolve()
+for _p in (_ROOT, *_ROOT.parents):
+    if (_p / "paths.py").exists():
+        if str(_p) not in _sys.path:
+            _sys.path.insert(0, str(_p))
+        break
+import paths as _paths
+
 import hashlib
 import json
 import os
@@ -26,9 +37,9 @@ import subprocess
 import urllib.request
 from pathlib import Path
 
-U = os.path.expandvars(r"%USERPROFILE%\bin\updream.exe")
-CACHE = Path(r".\animefactory\workspace\cache")
-PROJECT = os.environ.get("UPDREAM_PROJECT", "384898722426425344")
+U = _paths.UPDREAM_EXE
+CACHE = _paths.CACHE
+PROJECT = os.environ.get("UPDREAM_PROJECT", "<UPDREAM_PROJECT_ID>")
 
 # 默认选 origin 免费档模型（实测账号 min_tier=origin，pro 档会被拒绝）。
 # 语音/音乐模型的 min_tier 为空，若调用失败会自动降级 edge-tts/sine。
@@ -63,18 +74,8 @@ def _cached(kind, prompt, params, out):
 
 
 def _env():
-    """把 Machine 级 Key 注入子进程（当前工具进程启动早于系统变量）。"""
-    env = {**os.environ}
-    if not env.get("UPDREAM_API_KEY"):
-        try:
-            env["UPDREAM_API_KEY"] = subprocess.check_output(
-                ["powershell.exe", "-NoProfile", "-Command",
-                 "[Environment]::GetEnvironmentVariable('UPDREAM_API_KEY','Machine')"],
-                text=True, timeout=20).strip()
-        except Exception:
-            pass
-    env["PYTHONIOENCODING"] = "utf-8"
-    return env
+    """Read UPDREAM_API_KEY from .env / os.environ (no powershell dependency)."""
+    return _paths.env_with_api_key()
 
 
 def _call(args, timeout=600):

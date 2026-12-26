@@ -1,20 +1,13 @@
-# 敏感 / 运行时数据
-.env
-*.key
-state/
-视频产物/
-*.job
-*.db
-*.mp4
-*.log
-# Python
+.venv/
 __pycache__/
 *.pyc
-_deps/
-venv/
-# Java
-out_classes/
-*.class
-# IDE
-.idea/
-.vscode/
+.pytest_cache/
+.env
+phase0/out/
+*_workspace/
+animefactory/workspace/
+videodemo/_deps/
+_archive/
+*.mp4
+*.png
+*.log

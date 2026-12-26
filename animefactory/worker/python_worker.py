@@ -4,6 +4,17 @@
 步骤：script | character | storyboard | keyframe | inbetween | render | audio | finalize
 每步产物写入 jobDir/<step>/，便于分类与断点续跑。
 """
+
+import sys as _sys
+from pathlib import Path as _Path
+_ROOT = _Path(__file__).resolve()
+for _p in (_ROOT, *_ROOT.parents):
+    if (_p / "paths.py").exists():
+        if str(_p) not in _sys.path:
+            _sys.path.insert(0, str(_p))
+        break
+import paths as _paths
+
 import asyncio
 import hashlib
 import json
@@ -17,13 +28,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageEnhance
 
 # 复用 animeflow 的绘制引擎
-ANIMEFLOW = Path(r".\animeflow")
+ANIMEFLOW = _paths.ANIMEFLOW
 sys.path.insert(0, str(ANIMEFLOW))
 import draw as D
 import config as AC
 
-FFMPEG = r"D:\ffmpeg-9.0.2-essentials_build\bin\ffmpeg.exe"
-EDGE_DEPS = r".\videodemo\_deps"
+FFMPEG = _paths.FFMPEG
+EDGE_DEPS = str(_paths.EDGE_DEPS)
 W, H, FPS = 540, 960, 24
 DUR = 4.0
 

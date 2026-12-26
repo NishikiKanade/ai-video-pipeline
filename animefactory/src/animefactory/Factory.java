@@ -113,7 +113,7 @@ public final class Factory {
             // 步骤 8：合成（令牌桶限流 + 指数退避重试）
             runStep(job, "final", 7, cacheDir, jobDir, outFile, outFile);
 
-            // 自动归集到统一产物目录（.\视频产物）
+            // 自动归集到统一产物目录（D:\TIAOCAO\AI视频工作台\视频产物）
             deliver(job.id);
 
             Store.update(job.id, "DONE", "", -1, outFile);

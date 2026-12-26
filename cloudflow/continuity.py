@@ -12,6 +12,17 @@
   # 本地验证模式：用已有片段拼接，不调用任何 API（不花钱）
   python continuity.py --local --clips clip1.mp4 clip2.mp4 ... --recaps "提要1" "提要2"
 """
+
+import sys as _sys
+from pathlib import Path as _Path
+_ROOT = _Path(__file__).resolve()
+for _p in (_ROOT, *_ROOT.parents):
+    if (_p / "paths.py").exists():
+        if str(_p) not in _sys.path:
+            _sys.path.insert(0, str(_p))
+        break
+import paths as _paths
+
 import argparse
 import json
 import os
@@ -23,9 +34,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 WORK = ROOT / "workspace"
 CACHE = ROOT / "cache"
-FFMPEG = r"D:\ffmpeg-9.0.2-essentials_build\bin\ffmpeg.exe"
-FFPROBE = r"D:\ffmpeg-9.0.2-essentials_build\bin\ffprobe.exe"
-DELIVER = Path(r".\视频产物")
+FFMPEG = _paths.FFMPEG
+FFPROBE = _paths.FFPROBE
+DELIVER = _paths.DELIVER
 OUT = DELIVER / "成片" / "cloudflow" / "连续剧"
 OUT.mkdir(parents=True, exist_ok=True)
 

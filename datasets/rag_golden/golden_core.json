@@ -1,0 +1,32 @@
+{
+  "name": "golden_core",
+  "description": "企业剧本规范语料检索黄金集（docs/rag_corpus）",
+  "cases": [
+    {"id": "g01", "query": "一幕旁白最多多少字，一幕写几句旁白？", "expected_doc": "rag_corpus__01-script-structure", "keywords": ["28", "一句"], "answer": "每幕一句 narration，每句不超过 28 个字，独立成句。"},
+    {"id": "g02", "query": "字幕每句的字数上限是多少？", "expected_doc": "rag_corpus__01-script-structure", "also_ok": ["rag_corpus__09-subtitle-typesetting"], "keywords": ["12"], "answer": "字幕每句不超过 12 个字，由合成阶段统一烧录，编剧只提供文本。"},
+    {"id": "g03", "query": "剧本的幕数允许的范围是多少？", "expected_doc": "rag_corpus__01-script-structure", "keywords": ["4", "6"], "answer": "幕数必须在 4~6 幕之间，少于 4 幕叙事不完整，多于 6 幕节奏拖沓。"},
+    {"id": "g04", "query": "每一幕的时长取值范围是多少？全片总时长呢？", "expected_doc": "rag_corpus__01-script-structure", "keywords": ["3.5", "20", "40"], "answer": "每幕时长 3.5~6.0 秒，全片总时长控制在 20~40 秒。"},
+    {"id": "g05", "query": "高潮幕是哪个节拍？高潮幕必须包含什么？", "expected_doc": "rag_corpus__10-beat-design", "also_ok": ["rag_corpus__01-script-structure"], "keywords": ["beat 5"], "answer": "高潮幕是 beat 5，必须包含视觉爆点（如烟花绽放）与最大幅度运镜。"},
+    {"id": "g06", "query": "每一幕最多放几个 elements 元素？可以用自造词吗？", "expected_doc": "rag_corpus__02-visual-elements", "keywords": ["2", "4"], "answer": "每幕 elements 数量 2~4 个；禁止自造新词，新元素必须先扩充词表并评审后入库。"},
+    {"id": "g07", "query": "palette 的命名规则是什么样的？", "expected_doc": "rag_corpus__02-visual-elements", "also_ok": ["rag_corpus__11-color-psychology"], "keywords": ["主色", "辅色"], "answer": "palette 采用情绪_主色_辅色蛇形命名，如 dusk_orange_night_blue，总色数不超过 3。"},
+    {"id": "g08", "query": "近景景别整部片可以用几次？", "expected_doc": "rag_corpus__02-visual-elements", "keywords": ["2"], "answer": "近景只用于角色面部或道具特写（如仙女棒火花），每片不超过 2 次。"},
+    {"id": "g09", "query": "slow_push_in 是什么运镜，适合什么场景？", "expected_doc": "rag_corpus__03-camera-moves", "keywords": ["推近"], "answer": "slow_push_in 是缓慢推近，适合情绪递进、角色特写引入、悬念营造，速度不超过每秒 5% 画幅。"},
+    {"id": "g10", "query": "全片大幅运镜最多允许几次？", "expected_doc": "rag_corpus__03-camera-moves", "keywords": ["3"], "answer": "大幅运镜（slow_push_in、zoom_out、follow）全片不超过 3 次。"},
+    {"id": "g11", "query": "夏铃的角色设定是什么？她的标志性道具是什么？", "expected_doc": "rag_corpus__04-character-design", "keywords": ["双马尾", "水手服", "仙女棒"], "answer": "夏铃是默认女主角：双马尾发型、水手服、手持仙女棒，性格活泼，声线高亢清亮。"},
+    {"id": "g12", "query": "新角色的配饰最多几件？服装颜色有什么要求？", "expected_doc": "rag_corpus__04-character-design", "keywords": ["2", "palette"], "answer": "配饰最多 2 件；服装主色必须与场景 palette 主色或辅色一致，禁止与背景同色。"},
+    {"id": "g13", "query": "BGM 的标准音量是多少？什么时候降到小音量？", "expected_doc": "rag_corpus__05-audio-spec", "keywords": ["0.04", "0.02"], "answer": "BGM 标准音量 0.04（日常/铺垫幕）与 0.02（旁白密集与高潮幕），超过 0.06 会被拒绝。"},
+    {"id": "g14", "query": "夏铃配音用哪个 edge-tts 声线？", "expected_doc": "rag_corpus__05-audio-spec", "keywords": ["XiaoxiaoNeural"], "answer": "夏铃使用 zh-CN-XiaoxiaoNeural（高亢清亮少女音），免费档统一走 edge-tts。"},
+    {"id": "g15", "query": "成片时长和剧本总时长的偏差容差是多少？", "expected_doc": "rag_corpus__06-delivery-gate", "keywords": ["20%", "ffprobe"], "answer": "成片时长与 Σduration 的相对偏差必须在 ±20% 以内，用 ffprobe 实测校验。"},
+    {"id": "g16", "query": "成片质检至少要抽取哪几帧来检查？", "expected_doc": "rag_corpus__06-delivery-gate", "keywords": ["首帧", "中点", "高潮"], "answer": "至少抽首帧、中点帧、高潮帧三帧，检查角色一致性、palette、字幕溢出与构图偏移。"},
+    {"id": "g17", "query": "哪些词禁止出现在旁白和字幕里？", "expected_doc": "rag_corpus__07-safety-compliance", "keywords": ["暴力", "政治敏感"], "answer": "暴力血腥词汇、政治敏感词、侮辱性人身攻击、脏话、赌博毒品相关词都被禁用。"},
+    {"id": "g18", "query": "背景音乐有什么版权要求？", "expected_doc": "rag_corpus__07-safety-compliance", "keywords": ["免版权"], "answer": "BGM 必须使用免版权曲目（本地曲库或 CC0 授权），禁止直接引用商业歌曲音轨。"},
+    {"id": "g19", "query": "beat 5 高潮幕的旁白示例句是什么？", "expected_doc": "rag_corpus__08-narration-writing", "keywords": ["烟花"], "answer": "beat 5 旁白示例：「金色的烟花在海面炸开，映亮了她的笑脸。」"},
+    {"id": "g20", "query": "字幕底部安全边距是多少？", "expected_doc": "rag_corpus__09-subtitle-typesetting", "keywords": ["8%"], "answer": "字幕水平居中，底部安全边距为画面高度的 8%（540x960 下约 77 像素）。"},
+    {"id": "g21", "query": "幕数为 5 时推荐的节拍序列是什么？", "expected_doc": "rag_corpus__10-beat-design", "keywords": ["1,2,3,5,6"], "answer": "幕数 5 推荐节拍序列 1,2,3,5,6；幕数 6 推荐 1,2,3,4,5,6。"},
+    {"id": "g22", "query": "dusk_orange_night_blue 这个配色适合什么情绪？", "expected_doc": "rag_corpus__11-color-psychology", "keywords": ["黄昏"], "answer": "dusk_orange_night_blue 表达黄昏治愈、温暖中带期待，适合夏日祭开场和栈桥黄昏。"},
+    {"id": "g23", "query": "白闪转场能用几次？允许出现在哪里？", "expected_doc": "rag_corpus__12-transition-rules", "keywords": ["beat 5"], "answer": "flash_white 白闪全片最多 1 次，只允许出现在 beat 5 高潮瞬间，与音效同帧触发。"},
+    {"id": "g24", "query": "edge-tts 调用失败时怎么降级？", "expected_doc": "rag_corpus__13-degradation-fallback", "keywords": ["静音", "字幕"], "answer": "edge-tts 重试 2 次后降级为静音加字幕补偿：保留 BGM，字幕完整烧录，记录 degraded=tts_silent。"},
+    {"id": "g25", "query": "栈桥场景可以搭配哪些视觉元素？", "expected_doc": "rag_corpus__14-location-scene", "keywords": ["lantern", "wave"], "answer": "pier 栈桥是黄昏/夜景首选场景，可搭配 lantern、wave、seagull、sparkler。"},
+    {"id": "g26", "query": "渲染超时怎么降级？单幕超时阈值是多少秒？", "expected_doc": "rag_corpus__13-degradation-fallback", "keywords": ["180", "BLENDER_WORKBENCH"], "answer": "CYCLES 单幕渲染超过 180 秒降级为 BLENDER_WORKBENCH 白模渲染，分辨率保持 540x960。"}
+  ]
+}

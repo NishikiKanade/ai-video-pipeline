@@ -8,6 +8,17 @@
   python deliver.py --run <run_id>     # 归集指定 animefactory run
   python deliver.py --list             # 列出已归集产物
 """
+
+import sys as _sys
+from pathlib import Path as _Path
+_ROOT = _Path(__file__).resolve()
+for _p in (_ROOT, *_ROOT.parents):
+    if (_p / "paths.py").exists():
+        if str(_p) not in _sys.path:
+            _sys.path.insert(0, str(_p))
+        break
+import paths as _paths
+
 import argparse
 import hashlib
 import json
@@ -15,8 +26,8 @@ import shutil
 from datetime import datetime
 from pathlib import Path
 
-DELIVER = Path(r".\视频产物")
-ROOT = Path(r".")
+DELIVER = _paths.DELIVER
+ROOT = _paths.WORKSPACE
 MANIFEST = DELIVER / "报告" / "manifest.json"
 
 CATEGORIES = ["剧本", "人设", "分镜", "关键帧", "补帧", "渲染帧", "音频"]

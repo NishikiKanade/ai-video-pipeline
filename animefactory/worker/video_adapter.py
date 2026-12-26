@@ -10,6 +10,17 @@
   AI 生成每场 3-5 秒视频片段 → 抽帧为 PNG 序列 → 后续流程不变（渲染/配音/合成）。
 这样外部模型只替换「画面素材来源」，流水线其余部分（字幕/时间轴/音频/编码）完全复用。
 """
+
+import sys as _sys
+from pathlib import Path as _Path
+_ROOT = _Path(__file__).resolve()
+for _p in (_ROOT, *_ROOT.parents):
+    if (_p / "paths.py").exists():
+        if str(_p) not in _sys.path:
+            _sys.path.insert(0, str(_p))
+        break
+import paths as _paths
+
 import hashlib
 import json
 import os
@@ -18,8 +29,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
-FFMPEG = r"D:\ffmpeg-9.0.2-essentials_build\bin\ffmpeg.exe"
-CACHE = Path(r".\animefactory\workspace\cache")
+FFMPEG = _paths.FFMPEG
+CACHE = _paths.CACHE
 FPS = 24
 
 

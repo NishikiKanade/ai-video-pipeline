@@ -15,6 +15,17 @@
   python cloud_pipeline.py --steps 2 "..."   # 只做2幕，控制成本
   python cloud_pipeline.py --dry-run "..."   # 只规划不调用（不花钱）
 """
+
+import sys as _sys
+from pathlib import Path as _Path
+_ROOT = _Path(__file__).resolve()
+for _p in (_ROOT, *_ROOT.parents):
+    if (_p / "paths.py").exists():
+        if str(_p) not in _sys.path:
+            _sys.path.insert(0, str(_p))
+        break
+import paths as _paths
+
 import argparse
 import hashlib
 import json
@@ -29,11 +40,11 @@ ROOT = Path(__file__).resolve().parent
 WORK = ROOT / "workspace"
 CACHE = ROOT / "cache"
 STATE = ROOT / "state"
-DELIVER = Path(r".\视频产物")
-FFMPEG = r"D:\ffmpeg-9.0.2-essentials_build\bin\ffmpeg.exe"
-FFPROBE = r"D:\ffmpeg-9.0.2-essentials_build\bin\ffprobe.exe"
-UPDREAM_EXE = os.path.expandvars(r"%USERPROFILE%\bin\updream.exe")
-PROJECT = "384898722426425344"
+DELIVER = _paths.DELIVER
+FFMPEG = _paths.FFMPEG
+FFPROBE = _paths.FFPROBE
+UPDREAM_EXE = _paths.UPDREAM_EXE
+PROJECT = "<UPDREAM_PROJECT_ID>"
 MIN_CREDITS = 60                    # 余额低于此值停止（预算守卫）
 
 # 实测 origin 账号可用的模型白名单
@@ -52,12 +63,8 @@ for d in (WORK / "script", WORK / "image", WORK / "video", WORK / "audio",
 
 
 def env():
-    e = {**os.environ, "PYTHONIOENCODING": "utf-8"}
-    if not e.get("UPDREAM_API_KEY"):
-        e["UPDREAM_API_KEY"] = subprocess.check_output(
-            ["powershell.exe", "-NoProfile", "-Command",
-             "[Environment]::GetEnvironmentVariable('UPDREAM_API_KEY','Machine')"],
-            text=True, timeout=20).strip()
+    e = _paths.env_with_api_key()
+    e["PYTHONIOENCODING"] = "utf-8"
     return e
 
 
@@ -316,7 +323,7 @@ def step_audio(script, dry):
         ok, info = generate("audio", sc["narration"], out, timeout=300)
         if not ok:
             # 降级 edge-tts（走 videodemo 的依赖）
-            sys.path.insert(0, r".\videodemo\_deps")
+            sys.path.insert(0, str(_paths.EDGE_DEPS))
             import asyncio
             import edge_tts
             asyncio.run(edge_tts.Communicate(sc["narration"], "zh-CN-XiaoxiaoNeural").save(str(out)))

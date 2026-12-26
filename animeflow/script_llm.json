@@ -1,0 +1,90 @@
+{
+  "idea": "夏日烟花少女海边",
+  "style": "治愈系夏日海边短片，第三人称旁白；主角夏铃全片造型一致（双马尾+水手服+仙女棒）；5 幕节拍序列 1,2,3,5,6；声线 zh-CN-XiaoxiaoNeural",
+  "sources": [
+    "rag://rag_corpus__01-script-structure/ord1",
+    "rag://rag_corpus__01-script-structure/ord2",
+    "rag://rag_corpus__01-script-structure/ord3",
+    "rag://rag_corpus__01-script-structure/ord4",
+    "rag://rag_corpus__02-visual-elements/ord1",
+    "rag://rag_corpus__02-visual-elements/ord2",
+    "rag://rag_corpus__03-camera-moves/ord1",
+    "rag://rag_corpus__03-camera-moves/ord2",
+    "rag://rag_corpus__04-character-design/ord1",
+    "rag://rag_corpus__04-character-design/ord3",
+    "rag://rag_corpus__05-audio-spec/ord0",
+    "rag://rag_corpus__05-audio-spec/ord3",
+    "rag://rag_corpus__08-narration-writing/ord1",
+    "rag://rag_corpus__08-narration-writing/ord2",
+    "rag://rag_corpus__08-narration-writing/ord3",
+    "rag://rag_corpus__10-beat-design/ord1",
+    "rag://rag_corpus__14-location-scene/ord1"
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "黄昏海滩上，夏铃攥紧仙女棒，等一场惊喜。",
+      "subtitle": "夏日的黄昏海滩",
+      "duration": 4.0,
+      "visual": {
+        "location": "beach",
+        "palette": "dusk_fireworks",
+        "elements": ["dusk_sky", "sea", "sparklers", "girl_twin_tails"],
+        "camera": "static",
+        "beat": 1
+      }
+    },
+    {
+      "id": "s02",
+      "narration": "她一路小跑冲上栈桥，不想错过第一声轰响。",
+      "subtitle": "跑向栈桥尽头",
+      "duration": 4.0,
+      "visual": {
+        "location": "pier",
+        "palette": "dusk_fireworks",
+        "elements": ["dusk_sky", "pier", "sparklers", "girl_back_view"],
+        "camera": "pan_right",
+        "beat": 2
+      }
+    },
+    {
+      "id": "s03",
+      "narration": "一阵海风掠过，仙女棒的火星灭了，她愣在原地。",
+      "subtitle": "海风吹熄了火星",
+      "duration": 4.5,
+      "visual": {
+        "location": "pier",
+        "palette": "dusk_fireworks",
+        "elements": ["dusk_sky", "waves", "sparklers", "girl_back_view"],
+        "camera": "pan_left",
+        "beat": 3
+      }
+    },
+    {
+      "id": "s04",
+      "narration": "就在这时，第一发烟花炸开，金光落满了她的眼睛。",
+      "subtitle": "烟花炸开的瞬间",
+      "duration": 5.5,
+      "visual": {
+        "location": "pier",
+        "palette": "night_fireworks",
+        "elements": ["night_sky", "fireworks", "sea_reflection", "girl_smile"],
+        "camera": "slow_push_in",
+        "beat": 5
+      }
+    },
+    {
+      "id": "s05",
+      "narration": "最后一朵光落下，浪声漫过沙滩，她心里的小光还亮着。",
+      "subtitle": "浪声与小光",
+      "duration": 4.5,
+      "visual": {
+        "location": "beach",
+        "palette": "night_fireworks",
+        "elements": ["night_sky", "fireworks", "waves", "sparkler_glow"],
+        "camera": "slow_pull_out",
+        "beat": 6
+      }
+    }
+  ]
+}

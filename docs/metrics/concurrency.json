@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-12-26T04:52:13.758141+00:00",
+  "base": "http://127.0.0.1:8091",
+  "profile": "mixed",
+  "repeat": 3,
+  "matrix": [
+    {
+      "concurrency": 1,
+      "requests": 3,
+      "success": 3,
+      "errors": 0,
+      "error_rate": 0.0,
+      "throughput_rps": 5.7,
+      "latency_p50_ms": 66.79,
+      "latency_p95_ms": 88.08,
+      "latency_max_ms": 90.45,
+      "latency_mean_ms": 73.94,
+      "wall_sec": 0.526,
+      "error_samples": []
+    },
+    {
+      "concurrency": 5,
+      "requests": 15,
+      "success": 15,
+      "errors": 0,
+      "error_rate": 0.0,
+      "throughput_rps": 24.429,
+      "latency_p50_ms": 58.33,
+      "latency_p95_ms": 132.06,
+      "latency_max_ms": 138.35,
+      "latency_mean_ms": 71.63,
+      "wall_sec": 0.614,
+      "error_samples": []
+    },
+    {
+      "concurrency": 10,
+      "requests": 30,
+      "success": 30,
+      "errors": 0,
+      "error_rate": 0.0,
+      "throughput_rps": 28.515,
+      "latency_p50_ms": 141.56,
+      "latency_p95_ms": 233.94,
+      "latency_max_ms": 253.85,
+      "latency_mean_ms": 142.02,
+      "wall_sec": 1.052,
+      "error_samples": []
+    },
+    {
+      "concurrency": 20,
+      "requests": 60,
+      "success": 60,
+      "errors": 0,
+      "error_rate": 0.0,
+      "throughput_rps": 28.219,
+      "latency_p50_ms": 361.76,
+      "latency_p95_ms": 539.34,
+      "latency_max_ms": 555.18,
+      "latency_mean_ms": 355.49,
+      "wall_sec": 2.126,
+      "error_samples": []
+    }
+  ],
+  "idempotency": {
+    "key": "idem-8e9d2089f0674f38",
+    "concurrent_requests": 10,
+    "success": 10,
+    "distinct_run_ids": [
+      "u82dd9d6196"
+    ],
+    "idempotency_consistency": 1.0,
+    "latency_p95_ms": 352.0,
+    "wall_sec": 0.394
+  }
+}

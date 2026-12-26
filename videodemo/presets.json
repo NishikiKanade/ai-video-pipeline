@@ -1,0 +1,56 @@
+{
+  "description": "标准化预设：画布/调色/水印/字体集中管理，切换预设即可批量统一风格",
+  "presets": {
+    "vector_explainer": {
+      "canvas": [540, 960],
+      "fps": 24,
+      "brand": "AI · 三分钟",
+      "color_grade": {
+        "contrast": 1.06,
+        "saturation": 1.12,
+        "brightness": 0.01,
+        "vignette": "PI/7",
+        "unsharp": "5:5:0.5:5:5:0.0"
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "AI·三分钟",
+        "fontsize": 20,
+        "color": "white@0.5",
+        "position": "bottom_right",
+        "margin": 24
+      },
+      "supersample": 1.0,
+      "cover_frame": 0.15
+    },
+    "cinematic": {
+      "canvas": [540, 960],
+      "fps": 24,
+      "brand": "CINEMA",
+      "color_grade": {
+        "contrast": 1.12,
+        "saturation": 0.92,
+        "brightness": -0.01,
+        "vignette": "PI/5",
+        "unsharp": "5:5:0.7:5:5:0.0"
+      },
+      "watermark": {
+        "enabled": true,
+        "text": "CINEMA",
+        "fontsize": 18,
+        "color": "white@0.4",
+        "position": "top_right",
+        "margin": 24
+      },
+      "supersample": 1.2,
+      "cover_frame": 0.25
+    }
+  },
+  "encoding": {
+    "amf_bitrate": "1200k",
+    "amf_maxrate": "1800k",
+    "amf_bufsize": "2400k",
+    "x264_crf": 21,
+    "pix_fmt": "yuv420p"
+  }
+}
