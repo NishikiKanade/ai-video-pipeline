@@ -12,6 +12,17 @@
 用法：
   python local_pipeline.py "一个夏日祭的二次元故事" --scenes 2
 """
+
+import sys as _sys
+from pathlib import Path as _Path
+_ROOT = _Path(__file__).resolve()
+for _p in (_ROOT, *_ROOT.parents):
+    if (_p / "paths.py").exists():
+        if str(_p) not in _sys.path:
+            _sys.path.insert(0, str(_p))
+        break
+import paths as _paths
+
 import argparse
 import json
 import shutil
@@ -32,10 +43,10 @@ STAGES = {
 for d in STAGES.values():
     d.mkdir(parents=True, exist_ok=True)
 
-BLENDER = r"D:\blender\blender.exe"
+BLENDER = _paths.BLENDER
 PREVIS_SCRIPT = ROOT / "blender_previs.py"
-FFMPEG = r"D:\ffmpeg-9.0.2-essentials_build\bin\ffmpeg.exe"
-DELIVER = Path(r".\视频产物") / "成片" / "local_pipeline"
+FFMPEG = _paths.FFMPEG
+DELIVER = _paths.DELIVER / "成片" / "local_pipeline"
 DELIVER.mkdir(parents=True, exist_ok=True)
 
 W, H, FPS = 540, 960, 24
@@ -148,7 +159,7 @@ def step_colored(spec, lineart_files, previs_files=None):
     让角色的站位/场景体块/机位真正约束最终画面，避免"框架与成片无关"。
     """
     import sys
-    sys.path.insert(0, r".\animeflow")
+    sys.path.insert(0, str(_paths.ANIMEFLOW))
     import draw as D
     previs_map = {}
     for p in (previs_files or []):

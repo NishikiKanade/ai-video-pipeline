@@ -1,0 +1,126 @@
+x-app-base: &app-base
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: video-workbench/app:local
+  environment: &app-env
+    DATABASE_URL: postgresql+psycopg://workbench:workbench_dev@postgres:5432/video_workbench
+    REDIS_URL: redis://redis:6379/0
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+    WORKBENCH_HOME: /app
+    WORKBENCH_OUT: /data/out
+  volumes:
+    - artifacts:/data/out
+    - /opt/blender:/opt/blender:ro   # 宿主机 Blender 4.5.18 LTS（镜像内已做符号链接）
+    - ./视频产物:/app/视频产物        # 统一交付目录持久化到宿主机
+    - ./animeflow/_workspace:/app/animeflow/_workspace   # animeflow 产物持久化
+    - ./cloudflow/workspace:/app/cloudflow/workspace     # cloudflow 产物持久化
+    - ./videodemo/_workspace:/app/videodemo/_workspace   # vflow 产物持久化
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    jaeger:
+      condition: service_started
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16   # 自带 pgvector 扩展（RAG 向量库）
+    environment:
+      POSTGRES_DB: video_workbench
+      POSTGRES_USER: workbench
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-workbench_dev}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workbench -d video_workbench"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.76.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "16686:16686"
+      - "4317:4317"
+      - "4318:4318"
+
+  grafana:
+    image: grafana/grafana:11.5.0
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+    volumes:
+      - grafanadata:/var/lib/grafana
+    depends_on:
+      - jaeger
+
+  api:
+    <<: *app-base
+    container_name: video-workbench-api
+    command: ["python", "-m", "uvicorn", "core.api:app", "--host", "0.0.0.0", "--port", "8090"]
+    environment:
+      <<: *app-env
+      OTEL_SERVICE_NAME: video-workbench-api
+      RENDERER_MODE: remote
+    ports:
+      - "8090:8090"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
+  worker:
+    <<: *app-base
+    container_name: video-workbench-worker
+    command: ["python", "-m", "core.worker"]
+    environment:
+      <<: *app-env
+      OTEL_SERVICE_NAME: video-workbench-worker
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+
+  renderer:
+    <<: *app-base
+    container_name: video-workbench-renderer
+    image: video-workbench/renderer:local
+    build:
+      context: .
+      dockerfile: Dockerfile.renderer
+    command: ["python", "-m", "core.worker", "--renderer-only"]
+    environment:
+      <<: *app-env
+      OTEL_SERVICE_NAME: video-workbench-renderer
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 2G
+
+volumes:
+  pgdata:
+  redisdata:
+  grafanadata:
+  artifacts:

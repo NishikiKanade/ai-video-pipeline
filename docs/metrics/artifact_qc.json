@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-12-26T04:48:56.538546+00:00",
+  "thresholds": {
+    "min_frame_brightness": 4.0,
+    "min_frame_color_std": 3.0,
+    "max_silence_ratio": 0.45
+  },
+  "audits": {
+    "blender3d_final": {
+      "target": "视频产物/成片/blender3d/夏日烟花少女海边.mp4",
+      "frames_dir": null,
+      "passed": true,
+      "checks": [
+        {
+          "name": "video_stream",
+          "ok": true,
+          "detail": "ok"
+        },
+        {
+          "name": "frames",
+          "ok": true,
+          "detail": "8/8 ok"
+        },
+        {
+          "name": "audio",
+          "ok": true,
+          "detail": "ok"
+        }
+      ],
+      "metrics": {
+        "video_stream": {
+          "ok": true,
+          "duration": 22.5,
+          "width": 540,
+          "height": 960,
+          "video_codec": "h264",
+          "audio_codec": "aac",
+          "bit_rate": 898502,
+          "reason": "ok"
+        },
+        "frames": {
+          "source": "video_extract",
+          "sampled": 8,
+          "brightness_mean": 39.362,
+          "brightness_min": 12.687,
+          "color_std_mean": 37.798,
+          "color_std_min": 22.321,
+          "black_ratio_max": 0.547,
+          "bad_frames": []
+        },
+        "audio": {
+          "ok": true,
+          "duration": 22.5,
+          "silence_ratio": 0.2669,
+          "sample_rate": 24000,
+          "reason": "ok"
+        }
+      }
+    },
+    "animeflow_final": {
+      "target": "animeflow/_workspace/08_final/anime.mp4",
+      "frames_dir": null,
+      "passed": true,
+      "checks": [
+        {
+          "name": "video_stream",
+          "ok": true,
+          "detail": "ok"
+        },
+        {
+          "name": "frames",
+          "ok": true,
+          "detail": "8/8 ok"
+        },
+        {
+          "name": "audio",
+          "ok": true,
+          "detail": "ok"
+        }
+      ],
+      "metrics": {
+        "video_stream": {
+          "ok": true,
+          "duration": 16.0,
+          "width": 540,
+          "height": 960,
+          "video_codec": "h264",
+          "audio_codec": "aac",
+          "bit_rate": 262122,
+          "reason": "ok"
+        },
+        "frames": {
+          "source": "video_extract",
+          "sampled": 8,
+          "brightness_mean": 157.857,
+          "brightness_min": 157.788,
+          "color_std_mean": 54.708,
+          "color_std_min": 54.55,
+          "black_ratio_max": 0.089,
+          "bad_frames": []
+        },
+        "audio": {
+          "ok": true,
+          "duration": 16.0,
+          "silence_ratio": 0.341,
+          "sample_rate": 24000,
+          "reason": "ok"
+        }
+      }
+    },
+    "blender3d_final_with_frames": {
+      "target": "视频产物/成片/blender3d/夏日烟花少女海边.mp4",
+      "frames_dir": "/tmp/blender_final_frames2",
+      "passed": true,
+      "checks": [
+        {
+          "name": "video_stream",
+          "ok": true,
+          "detail": "ok"
+        },
+        {
+          "name": "frames",
+          "ok": true,
+          "detail": "8/8 ok"
+        },
+        {
+          "name": "audio",
+          "ok": true,
+          "detail": "ok"
+        }
+      ],
+      "metrics": {
+        "video_stream": {
+          "ok": true,
+          "duration": 22.5,
+          "width": 540,
+          "height": 960,
+          "video_codec": "h264",
+          "audio_codec": "aac",
+          "bit_rate": 898502,
+          "reason": "ok"
+        },
+        "frames": {
+          "source": "frames_dir",
+          "sampled": 8,
+          "brightness_mean": 74.489,
+          "brightness_min": 65.454,
+          "color_std_mean": 49.732,
+          "color_std_min": 42.258,
+          "black_ratio_max": 0.0947,
+          "bad_frames": []
+        },
+        "audio": {
+          "ok": true,
+          "duration": 22.5,
+          "silence_ratio": 0.2669,
+          "sample_rate": 24000,
+          "reason": "ok"
+        }
+      }
+    }
+  },
+  "negative_controls": {
+    "black": {
+      "ok": false,
+      "brightness": 0.0,
+      "color_std": 0.0,
+      "black_ratio": 1.0,
+      "reason": "black_or_too_dark(brightness=0.00<4.0, black_ratio=1.000); flat_color(color_std=0.00<3.0)"
+    },
+    "flat": {
+      "ok": false,
+      "brightness": 200.0,
+      "color_std": 0.0,
+      "black_ratio": 0.0,
+      "reason": "flat_color(color_std=0.00<3.0)"
+    }
+  }
+}

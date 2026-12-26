@@ -1,0 +1,39 @@
+{
+  "title": "向量数据库入门",
+  "style": "knowledge_explainer",
+  "canvas": "540x960",
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "你有没有想过，为什么搜索越来越懂你？",
+      "subtitle": "为什么搜索越来越懂你？",
+      "visual": { "type": "vector_graph", "accent": "#4FC3F7" },
+      "duration": 4.0,
+      "mood": "curious"
+    },
+    {
+      "id": "s02",
+      "narration": "答案藏在一种叫向量数据库的技术里。",
+      "subtitle": "答案：向量数据库",
+      "visual": { "type": "vector_graph", "accent": "#7E57C2" },
+      "duration": 4.0,
+      "mood": "calm"
+    },
+    {
+      "id": "s03",
+      "narration": "它把文字变成坐标，让意思相近的内容靠得更近。",
+      "subtitle": "语义相近，坐标相近",
+      "visual": { "type": "vector_graph", "accent": "#26C6DA" },
+      "duration": 5.0,
+      "mood": "focused"
+    },
+    {
+      "id": "s04",
+      "narration": "关注我，三分钟讲透一个 AI 概念。",
+      "subtitle": "关注我，讲透 AI 概念",
+      "visual": { "type": "vector_graph", "accent": "#FFB74D" },
+      "duration": 4.0,
+      "mood": "warm"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import java.nio.file.*;
 
 /** 全局配置：所有路径与并发参数集中管理（对应 Spring 的 @Configuration）。 */
 public final class Config {
-    public static final Path ROOT = Paths.get("./animefactory");
+    public static final Path ROOT = Paths.get("D:/TIAOCAO/AI视频工作台/animefactory");
     public static final Path WORK = ROOT.resolve("workspace");
     public static final Path STATE = WORK.resolve("state");
     public static final Path OUT = WORK.resolve("out");

@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-26T04:51:11.113601+00:00",
+  "scenarios": [
+    {
+      "scenario": "REDIS_URL 指向不可达端口 6399",
+      "degraded_as_expected": true,
+      "fallback_backend": "memory",
+      "latency_ms": 1079.73,
+      "evidence": {
+        "injected": "redis://127.0.0.1:6399/0",
+        "backend": "memory",
+        "set_get_roundtrip": {
+          "v": 1
+        },
+        "stats": {
+          "backend": "memory",
+          "local_entries": 1
+        }
+      }
+    },
+    {
+      "scenario": "DATABASE_URL 指向不可达端口 5499",
+      "degraded_as_expected": true,
+      "fallback_backend": "sqlite",
+      "latency_ms": 2554.91,
+      "evidence": {
+        "injected": "postgresql+psycopg://workbench:workbench_dev@127.0.0.1:5499/video_workbench",
+        "backend": "sqlite",
+        "run_id": "3fb6e57a2849",
+        "cas_update": true,
+        "status": "ok",
+        "events": 1
+      }
+    },
+    {
+      "scenario": "渲染引擎降级阶梯 CYCLES→WORKBENCH→占位图",
+      "degraded_as_expected": true,
+      "fallback_backend": "BLENDER_WORKBENCH/static_placeholder",
+      "latency_ms": 10026.86,
+      "evidence": {
+        "engine": "CYCLES",
+        "status": "ok",
+        "degraded": [],
+        "video": "./phase0/out/22e91e8c3e56.mp4",
+        "note": "blender_previs.py 固定使用 BLENDER_WORKBENCH；CYCLES 请求不会触发引擎内降级，见 placeholder 一级",
+        "placeholder": {
+          "reached_placeholder": true,
+          "error": null,
+          "engine": "none",
+          "status": "ok",
+          "degraded": [
+            "render_engine_fallback:none",
+            "static_placeholder"
+          ],
+          "video": "./phase0/out/13f5b952fcb0.mp4",
+          "latency_ms": 2990.11
+        }
+      }
+    }
+  ],
+  "all_degraded_as_expected": true
+}

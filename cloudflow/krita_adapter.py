@@ -1,3 +1,14 @@
+
+import sys as _sys
+from pathlib import Path as _Path
+_ROOT = _Path(__file__).resolve()
+for _p in (_ROOT, *_ROOT.parents):
+    if (_p / "paths.py").exists():
+        if str(_p) not in _sys.path:
+            _sys.path.insert(0, str(_p))
+        break
+import paths as _paths
+
 r"""krita_adapter — 让 AI 通过 CLI 操作 Krita 真实绘画（零积分）。
 
 本机已装：
@@ -17,7 +28,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-KRITA_CLI = r"D:\krita-cli-master\.venv\Scripts\krita.exe"
+KRITA_CLI = _paths.KRITA_CLI
 ROOT = Path(__file__).resolve().parent
 
 

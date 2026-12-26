@@ -1,0 +1,14 @@
+{
+  "name": "golden_repo",
+  "description": "仓库真实文档检索黄金集（README / 架构 / 导演契约）",
+  "cases": [
+    {"id": "r01", "query": "编剧代理写剧本之前必须先做什么？", "expected_doc": "DIRECTOR-SYSTEM-PROMPT", "also_ok": ["rag_corpus__01-script-structure"], "keywords": ["RAG"], "answer": "编剧代理必须先调用 RAG 检索企业剧本规范与素材上下文，再产出结构化剧本 JSON，禁止凭空编造。"},
+    {"id": "r02", "query": "交付门禁对成片 ffprobe 校验有哪些要求？", "expected_doc": "DIRECTOR-SYSTEM-PROMPT", "also_ok": ["rag_corpus__06-delivery-gate"], "keywords": ["ffprobe", "音频流"], "answer": "08_final/anime.mp4 必须存在，ffprobe 时长 ≈ Σduration（±20%）且包含音频流，任何一项失败禁止归档。"},
+    {"id": "r03", "query": "动画和成片为什么必须走 Blender？", "expected_doc": "DIRECTOR-SYSTEM-PROMPT", "keywords": ["三维镜头", "禁止"], "answer": "三维镜头、烟花、海面、相机运动必须由 Blender 建模渲染，禁止用 Pillow 逐帧画或 ffmpeg 假动画冒充。"},
+    {"id": "r04", "query": "统一控制台的网页入口端口是多少？", "expected_doc": "repo__README", "keywords": ["8090"], "answer": "Docker 控制面入口 http://127.0.0.1:8090/，本地直跑用 8091 端口。"},
+    {"id": "r05", "query": "项目支持哪些视频流水线后端？", "expected_doc": "repo__README", "also_ok": ["ARCHITECTURE"], "keywords": ["animeflow", "cloudflow"], "answer": "四条流水线后端：animeflow（二次元 8 步）、cloudflow-local、videodemo-vflow、cloud-updream。"},
+    {"id": "r06", "query": "推荐的二次元流水线是哪条？耗时多少？", "expected_doc": "repo__README", "keywords": ["animeflow", "25s"], "answer": "推荐 animeflow：Pillow+edge-tts 全本地二次元 8 步流水线，约 25 秒，有声。"},
+    {"id": "r07", "query": "数据库降级到 SQLite 的条件是什么？", "expected_doc": "repo__README", "also_ok": ["rag_corpus__13-degradation-fallback"], "keywords": ["SQLite"], "answer": "PostgreSQL 不可达时自动降级 SQLite（无 compose 时也一样），事件表结构不变。"},
+    {"id": "r08", "query": "运行事件 run_events 表记录哪些字段？", "expected_doc": "ARCHITECTURE", "also_ok": ["repo__README"], "keywords": ["run_events"], "answer": "run_events 记录 run_id、node、status、message、artifact_path、duration_ms 等阶段事件，用于网页实时状态卡。"}
+  ]
+}

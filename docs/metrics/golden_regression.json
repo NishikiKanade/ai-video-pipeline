@@ -1,0 +1,63 @@
+{
+  "total": 4,
+  "passed": 4,
+  "pass_rate": 1.0,
+  "wall_ms": 37449.25,
+  "duration_p50_ms": 9359.16,
+  "duration_max_ms": 10058.06,
+  "cases": [
+    {
+      "id": "prod-03",
+      "idea": "雨夜霓虹街角的猫咪咖啡馆",
+      "passed": true,
+      "duration_ms": 8698.18,
+      "run_id": "2da08d570062",
+      "degraded": [],
+      "engine": "BLENDER_WORKBENCH"
+    },
+    {
+      "id": "prod-04",
+      "idea": "海边日落时的纸飞机与少女",
+      "passed": true,
+      "duration_ms": 9332.84,
+      "run_id": "742f76d03ac6",
+      "degraded": [],
+      "engine": "BLENDER_WORKBENCH"
+    },
+    {
+      "id": "smoke-02",
+      "idea": "治愈的校园走廊",
+      "passed": true,
+      "duration_ms": 9359.16,
+      "run_id": "f42148921d38",
+      "degraded": [],
+      "engine": "BLENDER_WORKBENCH"
+    },
+    {
+      "id": "smoke-01",
+      "idea": "夏日祭灯笼街",
+      "passed": true,
+      "duration_ms": 10058.06,
+      "run_id": "3b0fa9dcdae7",
+      "degraded": [],
+      "engine": "BLENDER_WORKBENCH"
+    }
+  ],
+  "eval_api_consistent": true,
+  "pytest": {
+    "exit_code": 0,
+    "summary": "73 passed, 1 warning in 178.15s (0:02:58)",
+    "collected": 73,
+    "passed": 73,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0
+  },
+  "baseline_comparison": {
+    "pass_rate_delta": 0.0,
+    "wall_ms_delta": -316.09,
+    "wall_ms_ratio": 0.992,
+    "baseline_generated_at": "2026-12-26T04:46:40.013022+00:00"
+  },
+  "generated_at": "2026-12-26T04:55:39.270073+00:00"
+}

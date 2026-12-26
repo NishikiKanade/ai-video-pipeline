@@ -8,6 +8,17 @@
 统一入口：synthesize(text, out_path, voice=None) -> backend_used
 所有后端失败都抛异常，由调用方决定是否降级（流水线不中断）。
 """
+
+import sys as _sys
+from pathlib import Path as _Path
+_ROOT = _Path(__file__).resolve()
+for _p in (_ROOT, *_ROOT.parents):
+    if (_p / "paths.py").exists():
+        if str(_p) not in _sys.path:
+            _sys.path.insert(0, str(_p))
+        break
+import paths as _paths
+
 import asyncio
 import hashlib
 import os
@@ -15,9 +26,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-EDGE_DEPS = r".\videodemo\_deps"
-SOVITS_SCRIPT = r".\animeflow\sovits_voice.py"
-CACHE = Path(r".\animefactory\workspace\cache")
+EDGE_DEPS = str(_paths.EDGE_DEPS)
+SOVITS_SCRIPT = str(_paths.SOVITS_SCRIPT)
+CACHE = _paths.CACHE
 
 
 def _key(backend, text, voice):
@@ -64,7 +75,7 @@ def sovits(text, out, voice=None):
     # 直接调用 animeflow.sovits_voice.synth（在独立进程，避免 torch 污染主进程）
     code = f"""
 import sys
-sys.path.insert(0, r'D:\\TIAOCAO\\animeflow')
+sys.path.insert(0, str(_paths.ANIMEFLOW))
 import sovits_voice
 ok = sovits_voice.synth({text!r}, {str(out)!r}, timeout=1200)
 print('OK' if ok else 'FAIL')
